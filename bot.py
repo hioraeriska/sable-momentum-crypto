@@ -118,7 +118,8 @@ def place_order(state, base, side, qty):
     inc = QTY_INC[base]
     qty = max(inc, round(qty / inc) * inc)
     payload = {"symbol": f"{base}-PERP.HYPERLIQUID", "asset_class": "crypto",
-               "side": side, "type": "market", "qty": f"{qty:.8f}".rstrip("0").rstrip("."),
+               "side": side, "type": "market", "time_in_force": "gtc",
+               "qty": f"{qty:.8f}".rstrip("0").rstrip("."),
                "client_order_id": cid}
     resp = api("/v1/orders", payload)
     state["orders"] += 1
